@@ -1,0 +1,58 @@
+{
+  "model_type": "LinearRegression",
+  "model_version": "1.0.0",
+  "training_date": "2026-05-10",
+  "training_samples": 2000,
+  "train_samples": 1600,
+  "test_samples": 400,
+  "feature_names": [
+    "request_rate_per_min",
+    "payload_size_bytes",
+    "unique_endpoints_hit",
+    "error_rate_ratio",
+    "geo_risk_score",
+    "time_of_day_score",
+    "header_anomaly_score"
+  ],
+  "intercept": 0.44839181021766517,
+  "coefficients": {
+    "request_rate_per_min": 0.04913516553408522,
+    "payload_size_bytes": 0.004561837695216897,
+    "unique_endpoints_hit": 0.06311232925307707,
+    "error_rate_ratio": 0.05675469938528991,
+    "geo_risk_score": 0.04840411101705938,
+    "time_of_day_score": 0.06338855390550545,
+    "header_anomaly_score": 0.029595177428109593
+  },
+  "scaler_mean": [
+    225.44326791824585,
+    1600373.6731979402,
+    17.339375,
+    0.29871097815585695,
+    0.3710112086385797,
+    0.4377784842997698,
+    0.31975705584773595
+  ],
+  "scaler_std": [
+    273.01973823550304,
+    2588581.918820227,
+    14.498205047845579,
+    0.3306514066194736,
+    0.3217823557994606,
+    0.29868546422071246,
+    0.32113688257957046
+  ],
+  "metrics": {
+    "rmse": 0.079105,
+    "mae": 0.063396,
+    "r2": 0.931169,
+    "cv_rmse_mean": 0.087157,
+    "cv_rmse_std": 0.00276,
+    "classification_accuracy": 0.8675
+  },
+  "thresholds": {
+    "high": 0.75,
+    "medium": 0.45,
+    "low": 0.0
+  }
+}

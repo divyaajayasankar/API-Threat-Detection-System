@@ -1,0 +1,49 @@
+{
+  "model_path": "module4-mlops/models/threat_model.pkl",
+  "evaluation_samples": 1000,
+  "regression_metrics": {
+    "rmse": 0.086264,
+    "mae": 0.069252,
+    "r2": 0.914988
+  },
+  "classification_accuracy": 0.839,
+  "confusion_matrix": {
+    "labels": [
+      "LOW",
+      "MEDIUM",
+      "HIGH"
+    ],
+    "matrix": [
+      [
+        489,
+        50,
+        0
+      ],
+      [
+        94,
+        111,
+        3
+      ],
+      [
+        0,
+        14,
+        239
+      ]
+    ]
+  },
+  "feature_coefficients": {
+    "request_rate_per_min": 0.049135,
+    "payload_size_bytes": 0.004562,
+    "unique_endpoints_hit": 0.063112,
+    "error_rate_ratio": 0.056755,
+    "geo_risk_score": 0.048404,
+    "time_of_day_score": 0.063389,
+    "header_anomaly_score": 0.029595
+  },
+  "residual_stats": {
+    "mean": 0.002032,
+    "std": 0.08624,
+    "within_0.1": 0.774,
+    "within_0.2": 0.979
+  }
+}

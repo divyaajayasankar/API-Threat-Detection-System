@@ -1,0 +1,234 @@
+{
+  "info": {
+    "name": "API Threat Detection System",
+    "description": "Complete Postman collection for the API Threat Detection System.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "analysis_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "health"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Readiness Probe",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/health/ready",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "health",
+                "ready"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Threat Analysis",
+      "item": [
+        {
+          "name": "Analyze - Low Threat",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.collectionVariables.set('analysis_id', jsonData.analysis_id);",
+                  "",
+                  "pm.test('Threat score exists', function () {",
+                  "    pm.expect(jsonData.threat_score).to.not.be.undefined;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source_ip\": \"192.168.1.10\",\n  \"target_endpoint\": \"/api/v1/users\",\n  \"http_method\": \"GET\",\n  \"features\": {\n    \"request_rate_per_min\": 5.0,\n    \"payload_size_bytes\": 256.0,\n    \"unique_endpoints_hit\": 2,\n    \"error_rate_ratio\": 0.01,\n    \"geo_risk_score\": 0.05,\n    \"time_of_day_score\": 0.1,\n    \"header_anomaly_score\": 0.0\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/analyze",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "analyze"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Analyze - High Threat",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source_ip\": \"10.0.0.99\",\n  \"target_endpoint\": \"/api/v1/admin/users\",\n  \"http_method\": \"DELETE\",\n  \"features\": {\n    \"request_rate_per_min\": 950.0,\n    \"payload_size_bytes\": 9000000.0,\n    \"unique_endpoints_hit\": 45,\n    \"error_rate_ratio\": 0.89,\n    \"geo_risk_score\": 0.95,\n    \"time_of_day_score\": 0.98,\n    \"header_anomaly_score\": 0.92\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/analyze",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "analyze"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Threat History",
+      "item": [
+        {
+          "name": "List All Threats",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/threats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "threats"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List HIGH Threats Only",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/threats?threat_level=HIGH&page_size=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "threats"
+              ],
+              "query": [
+                {
+                  "key": "threat_level",
+                  "value": "HIGH"
+                },
+                {
+                  "key": "page_size",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Threat by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/threats/{{analysis_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "threats",
+                "{{analysis_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
